@@ -1,0 +1,20 @@
+{
+  "name": "playfield-press",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test game/*.test.mjs src/*.test.mjs server/*.test.mjs",
+    "dev": "node server/dev.mjs"
+  },
+  "dependencies": {
+    "firebase": "12.19.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.0",
+    "html-rewriter-wasm": "0.4.1",
+    "playwright-core": "1.57.0"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "lets-fight-example",
+  "main": "../dist-cloudflare/worker.js",
+  "no_bundle": true,
+  "compatibility_date": "2025-09-01",
+  "workers_dev": true
+}

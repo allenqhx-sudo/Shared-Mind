@@ -1,0 +1,18 @@
+{
+  "database": {
+    "rules": "emulator.rules.json"
+  },
+  "emulators": {
+    "auth": {
+      "host": "127.0.0.1",
+      "port": 9197
+    },
+    "database": {
+      "host": "127.0.0.1",
+      "port": 9117
+    },
+    "ui": {
+      "enabled": false
+    }
+  }
+}

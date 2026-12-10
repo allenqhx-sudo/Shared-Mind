@@ -1,0 +1,12 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "playfield": {
+      "v1": {
+        ".read": "auth != null",
+        ".write": "auth != null"
+      }
+    }
+  }
+}

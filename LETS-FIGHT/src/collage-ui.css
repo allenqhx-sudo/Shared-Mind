@@ -1,0 +1,144 @@
+/* The collage screens (src/collage-ui.tsx): lava dungeon behind, cut-out titles,
+   menus, white-headed cards. Art is drawn at whole screen pixels. */
+.cl-screen { position: fixed; inset: 0; z-index: 10; overflow: auto; color: #f6f3ee; font: 500 13px/1.5 "Inter", sans-serif; }
+.cl-screen canvas { image-rendering: pixelated; display: block; }
+.cl-lava { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; }
+.cl-shade { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, rgba(10,8,9,.15), rgba(10,8,9,.6)); }
+.cl-dim { position: fixed; inset: 0; z-index: -1; background: rgba(10, 8, 9, .8); }
+.cl-screen.opening > * { animation: clFade .18s steps(3) backwards; }
+.cl-title { margin: 0; }
+.cl-sub { margin: 0; justify-self: start; display: inline-block; padding: 3px 12px 4px; background: #0a0809; border-left: 6px solid #e5001f;
+  transform: skewX(-10deg); font: 700 13px/1.3 "Inter", sans-serif; }
+.cl-sub span { display: inline-block; transform: skewX(10deg); }
+.cl-hint { position: fixed; right: 18px; bottom: 14px; display: flex; gap: 14px; padding: 6px 14px 7px 16px; background: #0a0809;
+  border: 2px solid #f6f3ee; outline: 2px solid #0a0809; font: 700 12px/1 "Inter", sans-serif; letter-spacing: .04em; transform: skewX(-12deg); }
+.cl-hint > * { display: inline-block; transform: skewX(12deg); }
+.cl-hint b { color: #e5001f; }
+/* menus */
+.cl-menu { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; justify-items: start; }
+.cl-item { position: relative; display: grid; border: 0; padding: 0; background: none; cursor: pointer; color: inherit; }
+.cl-item canvas { grid-area: 1 / 1; }
+.cl-item .cl-off { margin: 8px 20px; }
+.cl-item .cl-on { place-self: start; margin: 10px 0 0 22px; }
+.cl-item .cl-box, .cl-item .cl-shadow { place-self: start; }
+.cl-item .cl-box, .cl-item .cl-shadow, .cl-item .cl-on { visibility: hidden; }
+.cl-item.on .cl-box, .cl-item.on .cl-shadow, .cl-item.on .cl-on { visibility: visible; }
+.cl-item.on .cl-off { visibility: hidden; }
+.cl-item.on .cl-shadow { animation: clShadow .16s steps(2) backwards; transform: translate(10px, 7px); }
+.cl-item.on .cl-on { animation: clJolt .16s steps(2) backwards; }
+.cl-item.pick .cl-box { filter: invert(1); }
+.cl-item:disabled { cursor: default; opacity: .5; }
+.cl-item:focus-visible { outline: 2px dashed #e5001f; outline-offset: 2px; }
+.opening .cl-menu li { animation: clFromRight .26s steps(3) backwards; }
+.opening .cl-menu li:nth-child(2) { animation-delay: .05s; } .opening .cl-menu li:nth-child(3) { animation-delay: .1s; }
+.opening .cl-menu li:nth-child(4) { animation-delay: .15s; } .opening .cl-menu li:nth-child(5) { animation-delay: .2s; }
+/* cards */
+.cl-cards { display: grid; gap: 12px; align-content: start; }
+.cl-card { position: relative; display: grid; max-width: 480px; }
+.cl-card:nth-child(2) { margin-left: 18px; } .cl-card:nth-child(3) { margin-left: 36px; }
+.cl-head { position: relative; isolation: isolate; justify-self: start; margin: 0 0 0 16px; padding: 3px 22px 3px 14px; color: #0a0809;
+  font: 400 15px/1.1 "Anton", sans-serif; letter-spacing: .06em; }
+.cl-body { position: relative; isolation: isolate; margin-top: -3px; padding: 10px 18px 12px 18px; font: 600 13.5px/1.4 "Inter", sans-serif; }
+.cl-skin { position: absolute; inset: 0; z-index: -1; background-repeat: no-repeat; image-rendering: pixelated; background-image: var(--skin-base); pointer-events: none; }
+.cl-card:focus-within .cl-head { color: #f6f3ee; }
+.cl-card:focus-within .cl-head .cl-skin { background-image: var(--skin-red); }
+.cl-input { width: 100%; border: 0; outline: none; background: transparent; color: #f6f3ee; font: 500 14px/1.3 "Inter", sans-serif; caret-color: #e5001f; padding: 3px 0; }
+.cl-input::placeholder { color: #8a8488; }
+.cl-input:disabled { opacity: .6; }
+.cl-note { margin: 6px 0 0; color: #c9c4cf; font: 500 12px/1.45 "Inter", sans-serif; }
+.cl-error { margin: 0; color: #ff5a68; font: 700 12.5px/1.45 "Inter", sans-serif; }
+.cl-link { border: 0; background: none; padding: 0 0 1px; color: #f6f3ee; font: 500 12px/1.4 "Inter", sans-serif; border-bottom: 2px solid #e5001f; cursor: pointer; text-decoration: none; }
+.cl-link:hover { border-bottom-color: #fff; }
+.cl-link:disabled { opacity: .5; cursor: default; }
+.cl-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; font: 600 12.5px/1.3 "Inter", sans-serif; }
+.cl-keys > div { display: flex; align-items: center; gap: 7px; }
+.cl-keys small { color: #a9a3a6; font-weight: 500; }
+.cl-health { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; font: 600 12.5px/1.3 "Inter", sans-serif; }
+.cl-health b { color: #ff2a45; font: 900 16px/1 "Inter", sans-serif; }
+.cl-health > span { display: flex; align-items: center; gap: 6px; }
+/* layouts: a column with the title and menu, a column of cards */
+.cl-layout { min-height: 100%; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 40px;
+  align-content: center; padding: 56px 6vw 70px; }
+.cl-left { display: grid; gap: 16px; align-content: start; justify-items: start; }
+.cl-hero-sticker { margin: 4px 0 6px; }
+.opening .cl-left { animation: clFromLeft .3s steps(3) backwards; }
+.opening .cl-cards { animation: clFromRight .3s steps(3) .05s backwards; }
+@media (max-width: 899px) {
+  .cl-layout { grid-template-columns: minmax(0, 1fr); padding: 28px 16px 70px; align-content: start; }
+  .cl-card:nth-child(n) { margin-left: 0; }
+  .cl-keys { grid-template-columns: 1fr; }
+}
+/* the start screen */
+.cl-start { display: grid; place-items: center; align-content: center; gap: 70px; min-height: 100%; padding: 120px 16px 80px; box-sizing: border-box; }
+.cl-game-title { position: relative; }
+.cl-game-title > div { position: absolute; left: 0; top: 0; }
+.cl-game-title .cl-word { position: relative; z-index: 2; }
+.cl-game-title .cl-line { z-index: 3; }
+.cl-game-title .cl-x { z-index: 4; }
+.cl-game-title .cl-towers { z-index: 1; }
+.opening .cl-word { animation: clSlam .32s steps(4) .1s backwards; }
+.opening .cl-line { animation: clFromLeft .3s steps(3) .35s backwards; }
+.opening .cl-x { animation: clWipe .25s steps(4) .7s backwards; }
+.opening .cl-towers { animation: clRise .36s steps(4) backwards; }
+.cl-start-menu { display: grid; gap: 14px; justify-items: start; justify-self: center; margin-left: 18vw; }
+.cl-start-menu .pm-btn { flex: none; min-height: 0; padding: 12px 34px 16px; }
+.cl-start-menu .pm-btn.small { padding: 8px 20px 11px; margin-left: 26px; }
+.opening .cl-start-menu { animation: clFromRight .3s steps(3) .4s backwards; }
+.cl-who { position: fixed; left: 16px; bottom: 14px; color: #c9c4cf; font: 500 12px/1.4 "Inter", sans-serif; }
+.cl-stars span { position: fixed; z-index: -1; pointer-events: none; }
+.cl-stars .tl { left: 0; top: 0; } .cl-stars .br { right: 0; bottom: 0; } .cl-stars .bl { left: 0; bottom: 0; }
+.cl-stars canvas { width: auto; }
+@media (max-width: 760px) { .cl-start-menu { margin-left: 0; } .cl-start { gap: 50px; } }
+@keyframes clFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes clSlam { 0% { transform: scaleX(0); transform-origin: left; } 100% { transform: none; } }
+@keyframes clFromLeft { 0% { transform: translateX(-80px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes clFromRight { 0% { transform: translateX(90px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes clWipe { 0% { clip-path: inset(0 100% 0 0); } 100% { clip-path: inset(0 0 0 0); } }
+@keyframes clShadow { 0% { transform: translate(0, 0); } 100% { transform: translate(10px, 7px); } }
+@keyframes clJolt { 0% { transform: translate(-6px, 0) rotate(-2deg); } 100% { transform: none; } }
+@keyframes clRise { 0% { transform: translateY(60px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cl-screen *, .cl-screen { animation: none !important; } }
+/* the character as a sticker: a white border and a black outline round its pixels */
+.cl-hero-sticker { image-rendering: pixelated;
+  filter: drop-shadow(3px 0 0 #f6f3ee) drop-shadow(-3px 0 0 #f6f3ee) drop-shadow(0 3px 0 #f6f3ee) drop-shadow(0 -3px 0 #f6f3ee)
+    drop-shadow(2px 0 0 #0a0809) drop-shadow(-2px 0 0 #0a0809) drop-shadow(0 2px 0 #0a0809) drop-shadow(0 -2px 0 #0a0809); }
+.cl-map-link { color: #f6f3ee; text-decoration: none; border-bottom: 2px solid #e5001f; }
+.cl-map { display: grid; gap: 12px; }
+.cl-map .map-file-choice { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.cl-map .map-file-choice span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; }
+.cl-start-menu .pm-btn:focus .pm-shade { transform: translate(6px, 6px); }
+.cl-start-menu .pm-btn:focus .pm-face, .cl-start-menu .pm-btn:focus .pm-label { transform: translate(-2px, -2px); }
+/* the chosen item, the focused button and the focused card already show where you are */
+.cl-item:focus-visible, .cl-item:focus { outline: none; }
+.cl-start-menu .pm-btn:focus, .cl-start-menu .pm-btn:focus-visible { outline: none; }
+.cl-card .cl-input:focus, .cl-card .cl-input:focus-visible { outline: none; box-shadow: none; }
+.cl-screen { overflow-x: hidden; }
+.cl-cards, .cl-left, .cl-map { min-width: 0; }
+.cl-who { z-index: 1; padding: 5px 12px 6px; background: #0a0809; border: 2px solid #f6f3ee; outline: 2px solid #0a0809; transform: skewX(-12deg); left: 22px; bottom: 16px; margin: 0; }
+@media (max-width: 760px) { .cl-who { bottom: 58px; } }
+/* the start screen's sound switches */
+.cl-sound { position: fixed; right: 18px; top: 16px; display: flex; gap: 10px; z-index: 1; }
+.cl-sound button { padding: 5px 12px 6px; background: #0a0809; color: #f6f3ee; border: 2px solid #f6f3ee; outline: 2px solid #0a0809;
+  font: 700 11px/1 "Inter", sans-serif; letter-spacing: .06em; text-transform: uppercase; transform: skewX(-12deg); cursor: pointer; }
+.cl-sound button[aria-pressed="false"] { color: #8a8488; border-color: #8a8488; }
+.cl-sound button:hover { background: #e5001f; }
+/* volume sliders: a black track with a white edge, a red square knob */
+.cl-sound { flex-wrap: wrap; justify-content: flex-end; max-width: 330px; }
+.cl-volumes { display: grid; gap: 4px; width: 100%; padding: 6px 12px 7px; background: #0a0809; border: 2px solid #f6f3ee; outline: 2px solid #0a0809; }
+.cl-volumes-card { padding: 0; background: none; border: 0; outline: 0; gap: 8px; }
+.cl-volumes label { display: grid; grid-template-columns: 52px 1fr 30px; align-items: center; gap: 8px; font: 700 11px/1 "Inter", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #f6f3ee; }
+.cl-volumes label.off { color: #8a8488; }
+.cl-volumes b { font: 700 11px/1 "Inter", sans-serif; text-align: right; }
+.cl-volumes input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 10px; margin: 0; background: #2c282b; border: 2px solid #f6f3ee; outline: 1px solid #0a0809; cursor: pointer; }
+.cl-volumes input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 16px; background: #e5001f; border: 2px solid #f6f3ee; outline: 1px solid #0a0809; }
+.cl-volumes input[type="range"]::-moz-range-thumb { width: 10px; height: 14px; background: #e5001f; border: 2px solid #f6f3ee; border-radius: 0; }
+.cl-volumes input[type="range"]:focus-visible { outline: 2px dashed #e5001f; }
+/* the layers of a menu item, bottom to top: shadow, white box, letters */
+.cl-item canvas { position: relative; }
+.cl-item .cl-shadow { z-index: 0; } .cl-item .cl-box { z-index: 1; } .cl-item .cl-on, .cl-item .cl-off { z-index: 2; }
+.cl-item { isolation: isolate; }
+/* the same for the start screen's buttons */
+.cl-start-menu .pm-btn .pm-shade { z-index: 0; } .cl-start-menu .pm-btn .pm-face { z-index: 1; } .cl-start-menu .pm-btn .pm-label { position: relative; z-index: 2; }
+
+/* the 5-digit room code in the pause menu: big, spaced, easy to read out */
+.cl-room-code { font: 800 calc(30px * var(--k, 1)) / 1 "Montserrat", Inter, sans-serif; letter-spacing: .28em; color: #fff; padding: 4px 0 6px; }

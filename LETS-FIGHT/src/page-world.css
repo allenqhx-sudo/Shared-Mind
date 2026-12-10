@@ -1,0 +1,134 @@
+.page-world, .page-world-surface, .paper-cut-layer, .page-world-paper, .page-world-edges {
+  position: absolute;
+  inset: 0;
+}
+.page-world, .page-world-surface { overflow: hidden; }
+.paper-cut-layer {
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.page-world-source {
+  position: absolute;
+  transform-origin: top left;
+  overflow: hidden;
+  isolation: isolate;
+  color: #1c1c1c;
+}
+.page-world-source > [data-paint-kind] {
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+.page-world-source > [data-paint-kind="box"] { pointer-events: none; }
+.page-world-source > [data-paint-kind="text"] {
+  white-space: pre;
+  user-select: text;
+  cursor: text;
+}
+.page-positioned-text {
+  display: block;
+  overflow: visible;
+  white-space: pre;
+}
+.page-readable-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  user-select: none;
+}
+.page-world-source > img { pointer-events: none; image-rendering: auto; }
+.page-support {
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+/* A mossy lip along the platform's top edge (src/platform-skin.mjs paints the
+   pieces): the middle strip tiles across between two rounded end caps. */
+.page-support {
+  --lip-u: var(--lip-px, 2px);
+  --lip-h: calc(var(--lip-u) * var(--lip-rows, 0));
+  --lip-drip-h: calc(var(--lip-u) * var(--lip-drip-rows, 0));
+  --lip-cap: calc(var(--lip-u) * var(--lip-cap-cols, 0));
+  --thin-h: calc(var(--lip-u) * var(--thin-rows, 0));
+}
+.page-support::before, .page-support::after {
+  content: "";
+  position: absolute;
+  /* the moss surface sits where people stand: --lip-lift above the element */
+  top: calc(-1 * var(--lip-lift, 0px) - var(--lip-u) * var(--lip-walk, 0));
+  height: var(--lip-h);
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+  background-size: auto var(--lip-h);
+}
+.page-support::before {
+  left: var(--lip-cap);
+  right: var(--lip-cap);
+  background-image: var(--lip-strip, none);
+  background-repeat: repeat-x;
+}
+.page-support[data-top-only]::before {
+  height: var(--lip-drip-h);
+  background-image: var(--lip-drips, none);
+  background-size: auto var(--lip-drip-h);
+}
+.page-support::after {
+  left: 0;
+  right: 0;
+  background-image: var(--lip-left, none), var(--lip-right, none);
+  background-position: left top, right top;
+}
+/* Words and headings get the same lip, thinner, standing above the line so the
+   words stay clear: its bottom outline meets about the line's top edge. */
+.page-support[data-text-edge]::before, .page-support[data-text-edge]::after {
+  top: calc(-1 * var(--lip-lift, 0px) - var(--lip-u) * var(--thin-walk, 0));
+  height: var(--thin-h);
+  background-size: auto var(--thin-h);
+}
+.page-support[data-text-edge]::before { background-image: var(--thin, none); }
+.page-support[data-text-edge]::after { background-image: var(--thin-left, none), var(--thin-right, none); }
+.viewport[aria-hidden="true"] .page-support { display: none; }
+.page-bookmark {
+  position: absolute;
+  pointer-events: none;
+  --lip-u: var(--lip-px, 2px);
+  --lip-cap: calc(var(--lip-u) * var(--lip-cap-cols, 0));
+  --thin-h: calc(var(--lip-u) * var(--thin-rows, 0));
+}
+/* A step between platforms is a floating strip of the same thin moss as text
+   edges, its moss surface where people stand (LIP_LIFT above the step's top). */
+.page-bookmark::before, .page-bookmark::after {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--lip-lift, 0px) - var(--lip-u) * var(--thin-walk, 0));
+  height: var(--thin-h);
+  image-rendering: pixelated;
+  background-size: auto var(--thin-h);
+  background-repeat: no-repeat;
+}
+.page-bookmark::before { left: var(--lip-cap); right: var(--lip-cap); background-image: var(--thin, none); background-repeat: repeat-x; }
+.page-bookmark::after { left: 0; right: 0; background-image: var(--thin-left, none), var(--thin-right, none); background-position: left top, right top; }
+.viewport[aria-hidden="true"] .page-bookmark { display: none; }
+.page-world-edges { pointer-events: none; }
+.page-world-edges > div { position: absolute; }
+.page-world-edges > [data-native-edge="false"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: rgb(80 94 106 / 28%);
+}
+
+/* A long document has one clipped, viewport-sized paint surface. */
+.page-world[data-full-page="true"] .page-world-surface { contain: paint; }
+.page-world[data-full-page="true"] .page-world-source { overflow: visible; isolation: auto; }
+
+.page-lost-ink { visibility: hidden; }

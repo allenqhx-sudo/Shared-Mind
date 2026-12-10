@@ -1,0 +1,27 @@
+Page Playfield — third-party notices
+
+Webpage reader
+The way a website becomes a map — a page proxy that runs the site in a hidden,
+sandboxed frame, an agent that copies every glyph, box and picture once the page
+has settled, and a script-free copy as the fallback — follows the experience of
+"Destroy Any Website" by Hugo Duprez / Sprite Fusion
+(https://destroy.spritefusion.com/about). This repository's implementation
+(server/page-proxy.mjs, src/daw-extract.mjs, src/daw-import.mjs,
+src/daw-scene.mjs) is written for this project and contains no Sprite Fusion
+code.
+
+Earlier releases adapted parts of ychisbest's independent implementation
+(https://github.com/ychisbest/destroy-any-website, MIT). That reader and its
+layout measurement have been removed; no code from it remains.
+
+Fonts
+The fonts in fonts/ come from the Fontsource packages and are used under the SIL
+Open Font License 1.1; each one's licence, with its copyright notice, is the
+matching fonts/LICENSE-<name>.txt:
+- Inter, by Rasmus Andersson (fonts/LICENSE-inter.txt)
+- Montserrat, by the Montserrat Project Authors (fonts/LICENSE-montserrat.txt)
+- Zilla Slab, by the Mozilla Foundation (fonts/LICENSE-zilla-slab.txt)
+- Anton, by the Anton Project Authors (fonts/LICENSE-anton.txt)
+- Archivo Black, by the Archivo Black Project Authors (fonts/LICENSE-archivo-black.txt)
+- Abril Fatface, by TypeTogether (fonts/LICENSE-abril-fatface.txt)
+- Bebas Neue, by the Bebas Neue Project Authors (fonts/LICENSE-bebas-neue.txt)
